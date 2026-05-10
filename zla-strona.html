@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>MEGA OGRÓD SUPER!!!</title>
+  <style>
+    /* === ZŁE PRAKTYKI – CELOWO === */
+
+    @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Boogaloo&display=swap');
+
+    /* Migający kursor na całej stronie */
+    * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff00ff'/%3E%3C/svg%3E"), auto; }
+
+    /* Pulsowanie całego tła */
+    @keyframes bgPulse {
+      0%   { background-color: #ff0080; }
+      20%  { background-color: #00ff00; }
+      40%  { background-color: #ffff00; }
+      60%  { background-color: #00ffff; }
+      80%  { background-color: #ff6600; }
+      100% { background-color: #ff0080; }
+    }
+    @keyframes blink {
+      0%, 49% { visibility: visible; }
+      50%, 100%{ visibility: hidden; }
+    }
+    @keyframes shake {
+      0%,100%{ transform: translateX(0); }
+      10%    { transform: translateX(-10px) rotate(-2deg); }
+      30%    { transform: translateX(12px)  rotate(2deg); }
+      50%    { transform: translateX(-8px)  rotate(-1deg); }
+      70%    { transform: translateX(10px)  rotate(3deg); }
+      90%    { transform: translateX(-6px)  rotate(-1deg); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes rainbow {
+      0%   { color: #ff0000; }
+      15%  { color: #ff8800; }
+      30%  { color: #ffff00; }
+      45%  { color: #00ff00; }
+      60%  { color: #0000ff; }
+      75%  { color: #8800ff; }
+      90%  { color: #ff00ff; }
+      100% { color: #ff0000; }
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(100%); }
+      to   { transform: translateX(-100%); }
+    }
+    @keyframes zigzag {
+      0%   { top: 10px; left: 0; }
+      25%  { top: 200px; left: 50%; }
+      50%  { top: 50px; left: 80%; }
+      75%  { top: 300px; left: 20%; }
+      100% { top: 10px; left: 0; }
+    }
+    @keyframes textFlicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; }
+      20%,24%,55% { opacity:0; }
+    }
+
+    body {
+      animation: bgPulse 0.8s infinite;   /* migające tło co 0.8 s */
+      font-family: 'Creepster', 'Comic Sans MS', cursive;
+      margin: 0; padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* === NAGŁÓWEK === */
+    header {
+      background: repeating-linear-gradient(
+        45deg, #ff0000, #ff0000 10px, #0000ff 10px, #0000ff 20px
+      );
+      padding: 10px;
+      text-align: center;
+    }
+    header h1 {
+      animation: shake .3s infinite, rainbow .5s infinite;
+      font-size: 4rem;
+      text-shadow: 3px 3px 0 #00ff00, -3px -3px 0 #ff00ff, 6px 6px 0 #ffff00;
+      letter-spacing: 8px;
+    }
+
+    /* === MIGAJĄCE LOGO === */
+    .blink { animation: blink .5s step-start infinite; font-size: 3rem; }
+
+    /* === NAWIGACJA – ukryta i bez logiki === */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #000;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    nav a {
+      background: #ff00ff;
+      color: #ff00ff;    /* kolor tekstu = tło – niewidoczne */
+      padding: 6px 4px;
+      font-size: .5rem;  /* za mały tekst */
+      text-decoration: none;
+    }
+    nav a:hover { background: #ff00ff; color: #ff0000; } /* prawie niewidoczne */
+
+    /* === MARQUEE === */
+    .ticker-wrap {
+      background: #ffff00;
+      overflow: hidden;
+      border-top: 4px dashed #ff0000;
+      border-bottom: 4px dashed #0000ff;
+      padding: 6px 0;
+    }
+    .ticker {
+      white-space: nowrap;
+      animation: marqueeScroll 3s linear infinite;
+      font-size: 2rem;
+      color: #ff0000;
+      font-weight: 900;
+      text-shadow: 2px 2px #0000ff;
+    }
+
+    /* === TREŚĆ === */
+    main {
+      display: grid;
+      /* Chaotyczna siatka – kolumny przypadkowych rozmiarów */
+      grid-template-columns: 1fr 3fr 0.5fr 2fr;
+      gap: 3px;
+      padding: 5px;
+    }
+
+    /* Każdy div ma losowy obrót i pozycję */
+    .box {
+      padding: 10px;
+      border: 5px double;
+      min-height: 100px;
+    }
+    .box-1 {
+      background: #ff0000;
+      color: #ff8800;        /* niski kontrast */
+      border-color: #ff00ff;
+      transform: rotate(-3deg);
+      font-size: .7rem;      /* za mały */
+    }
+    .box-2 {
+      background: #00ff00;
+      color: #00cc00;        /* prawie brak kontrastu */
+      border-color: #ffff00;
+      transform: rotate(2deg);
+      font-size: 3rem;
+      animation: textFlicker 2s infinite;
+    }
+    .box-3 {
+      background: #0000ff;
+      color: #000099;        /* niewidoczny tekst */
+      border-color: #ff0000;
+      font-family: 'Wingdings', 'Webdings', fantasy; /* nieczytelny font */
+      font-size: 1.5rem;
+    }
+    .box-4 {
+      background: #ff00ff;
+      color: #cc00cc;
+      border-color: #00ff00;
+      transform: rotate(5deg);
+      font-size: .8rem;
+    }
+
+    /* === PŁYWAJĄCY ELEMENT === */
+    .floaty {
+      position: fixed;
+      width: 60px; height: 60px;
+      background: #ff0000;
+      border-radius: 50%;
+      animation: zigzag 2s linear infinite;
+      font-size: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* === POPUP bez możliwości zamknięcia === */
+    .fake-popup {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffff00;
+      border: 8px ridge #ff0000;
+      padding: 20px;
+      z-index: 9999;
+      text-align: center;
+      animation: shake .4s infinite;
+      min-width: 280px;
+    }
+    .fake-popup p {
+      color: #0000ff;
+      font-size: 1.6rem;
+      animation: rainbow .3s infinite;
+      margin-bottom: 8px;
+    }
+    /* "X" wygląda jak przycisk, ale nic nie robi */
+    .fake-popup .close-btn {
+      background: #ff0000;
+      color: #ff8800;  /* słaby kontrast */
+      border: none;
+      padding: 4px 8px;
+      font-size: .7rem;
+      cursor: default;  /* nie wskazuje klikalnoci */
+    }
+
+    /* === FORMULARZ === */
+    .bad-form {
+      background: repeating-conic-gradient(#ff0000 0deg, #0000ff 1deg, #00ff00 2deg, #ffff00 3deg, #ff00ff 4deg, #ff0000 360deg);
+      padding: 20px;
+      grid-column: 1 / -1;
+    }
+    .bad-form label {
+      color: #808080;      /* szary na barwnym tle – słabo widoczny */
+      font-size: .65rem;   /* mikroskopijny */
+    }
+    .bad-form input {
+      background: #000;
+      color: #000011;      /* prawie niewidoczny tekst w polu */
+      border: none;
+      padding: 2px;
+      width: 30px;         /* za wąskie */
+      font-size: .6rem;
+    }
+    .bad-form button {
+      background: #808080;
+      color: #777;          /* prawie identyczny z tłem */
+      border: none;
+      padding: 2px 4px;
+      font-size: .6rem;
+      animation: spin 2s linear infinite; /* obracający się przycisk */
+    }
+
+    /* === TEKST ŚCIŚNIĘTY === */
+    .wall-of-text {
+      grid-column: 1 / -1;
+      background: #ffff00;
+      color: #ffee00;         /* żółty na żółtym */
+      font-size: .6rem;
+      line-height: 1;
+      padding: 4px;
+      letter-spacing: -2px;
+      word-spacing: -4px;
+      text-transform: uppercase;
+    }
+
+    /* === STOPKA === */
+    footer {
+      background: repeating-linear-gradient(90deg, #ff0000 0 20px, #0000ff 20px 40px);
+      color: #ff8800;     /* słaby kontrast */
+      text-align: center;
+      padding: 4px;
+      font-size: .5rem;
+      animation: blink 1s step-start infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pływający element zasłaniający treść -->
+  <div class="floaty" aria-hidden="true">💥</div>
+
+  <!-- Popup bez możliwości zamknięcia (blokuje treść) -->
+  <div class="fake-popup" role="dialog" aria-modal="false">
+    <p>🎉 WYGRAŁEŚ!!! 🎉</p>
+    <p style="font-size:.9rem; color:#ff0000; animation: blink .3s infinite;">
+      PODAJ DANE ABY ODEBRAĆ NAGRODĘ
+    </p>
+    <button class="close-btn">✕ ZAMKNIJ (nie działa)</button>
+  </div>
+
+  <!-- NAGŁÓWEK -->
+  <header>
+    <div class="blink">🌿🌸🌿🌸🌿</div>
+    <h1>MEGA OGRÓD!!!</h1>
+    <div class="blink">🌿🌸🌿🌸🌿</div>
+  </header>
+
+  <!-- NAWIGACJA (tekst niewidoczny) -->
+  <nav aria-label="nawigacja">
+    <a href="#">Strona główna</a>
+    <a href="#">Uprawy</a>
+    <a href="#">Kontakt</a>
+    <a href="#">Galeria</a>
+  </nav>
+
+  <!-- PASEK MARQUEE -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      🌸 KLIKNIJ TUTAJ!!! 🌿 NIESAMOWITE OFERTY!!! 🔥 TERAZ KUPUJ!!! 💥 OSTATNIA SZANSA!!! 🎉 TYLKO DZIŚ!!! &nbsp;&nbsp;&nbsp;
+      🌸 KLIKNIJ TUTAJ!!! 🌿 NIESAMOWITE OFERTY!!! 🔥 TERAZ KUPUJ!!! 💥 OSTATNIA SZANSA!!! 🎉 TYLKO DZIŚ!!!
+    </div>
+  </div>
+
+  <!-- TREŚĆ (chaotyczna siatka) -->
+  <main>
+
+    <div class="box box-1">
+      <p>Pomidory sadź w maju ale nie za wcześnie bo przymrozki mogą zniszczyć sadzonki a wtedy musisz kupić nowe i to kosztuje więc lepiej poczekać do połowy miesiąca przynajmniej...</p>
+    </div>
+
+    <div class="box box-2">
+      <!-- Tekst prawie niewidoczny na tle -->
+      To jest ważna informacja ogrodnicza którą powinieneś przeczytać
+    </div>
+
+    <div class="box box-3">
+      <!-- Wingdings – nieczytelny font -->
+      ♌︎♋︎◆︎ ●︎□︎◼︎♏︎ ♑︎♋︎❒︎♎︎♏︎■︎♓︎■︎♑︎
+    </div>
+
+    <div class="box box-4">
+      <img src="https://picsum.photos/200/100" alt="" />
+      <!-- Brak alt text powyżej, brak opisu obrazka -->
+    </div>
+
+    <!-- ŚCIANA TEKSTU bez przerw -->
+    <div class="wall-of-text" aria-hidden="true">
+      JAKŚADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORYJAKSADZIĆPOMIDORY
+    </div>
+
+    <!-- FORMULARZ KONTAKTOWY (celowo zepsuty) -->
+    <div class="bad-form" role="form">
+      <label for="n">i</label>
+      <input id="n" type="text" placeholder="???" />
+      <label for="e">e</label>
+      <input id="e" type="text" />
+      <button type="button">✉</button>
+    </div>
+
+  </main>
+
+  <!-- AUDIO AUTOPLAY -->
+  <audio autoplay loop style="display:none">
+    <!-- Brak src – przeglądarka zgłosi błąd, ale intencja złej praktyki jest zachowana -->
+    <source src="dzwiek.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- STOPKA (migająca, słaby kontrast) -->
+  <footer>
+    <p>copyright 2025 | wszelkie prawa zastrzezone | cookies | RODO | polityka prywatnosci | regulamin | o nas | kontakt | sitemap</p>
+  </footer>
+
+</body>
+</html>
